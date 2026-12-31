@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Note</title>
+  <meta name="description" content="Minimalist piano with a scroll and zoom bar.">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="map" aria-label="Scroll and zoom: drag the window to scroll, drag its edges to zoom">
+      <div id="map-keys"></div>
+      <div id="window">
+        <span class="handle" data-edge="left"></span>
+        <span class="handle" data-edge="right"></span>
+      </div>
+    </div>
+    <button type="button" id="open-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="stage"><div id="keys"></div></main>
+
+  <dialog id="settings" aria-label="Settings">
+    <div class="columns">
+      <section>
+        <h2>Sound</h2>
+        <button type="button" data-sound="piano">Piano</button>
+        <button type="button" data-sound="lead">Synth lead</button>
+        <button type="button" data-sound="pad">Synth pad</button>
+        <form method="dialog"><button class="close">Done</button></form>
+      </section>
+      <section class="share">
+        <div id="qr-code"></div>
+        <p id="qr-url"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="rotate">Turn your device sideways to play</div>
+
+  <script src="qrcode.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+:root {
+  --bg: #0a0d14;
+  --panel: #131722;
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f3f4f6;
+  --accent: #00f2fe;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+header { display: flex; gap: 10px; padding: 8px 14px; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#open-settings { display: grid; place-items: center; }
+
+/* ---------- Scroll and zoom bar ---------- */
+
+#map { position: relative; flex: 1; height: 44px; touch-action: none; cursor: pointer; }
+#map-keys { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; opacity: 0.45; }
+
+#window {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(0, 242, 254, 0.14);
+  cursor: grab;
+}
+
+/* The touch area is wider than the visible grip and mostly sits outside the window. */
+.handle { position: absolute; top: 0; bottom: 0; width: 30px; cursor: ew-resize; }
+.handle[data-edge="left"] { left: -20px; }
+.handle[data-edge="right"] { right: -20px; }
+
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.handle[data-edge="left"]::after { left: 16px; }
+.handle[data-edge="right"]::after { right: 16px; }
+
+/* ---------- Keyboard. Positions and widths are set in app.js as percentages. ---------- */
+
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; }
+#keys { position: absolute; top: 0; bottom: 0; }
+
+.key { position: absolute; top: 0; border-radius: 0 0 8px 8px; }
+.white { height: 100%; background: #f3f4f6; border: 1px solid #0a0d14; }
+.black { height: 60%; background: #1b2030; border: 1px solid #000; z-index: 1; }
+.white.down, .black.down { background: var(--accent); }
+
+#keys .white span {
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+#map-keys .key { border-radius: 0; }
+#map-keys span { display: none; }
+
+/* ---------- Settings ---------- */
+
+dialog {
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100% - 16px);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+.columns { display: flex; gap: 16px; align-items: center; }
+.columns section { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+dialog button { width: 100%; }
+dialog button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.close { margin-top: 8px; }
+
+/* Always black on white so that any phone can scan it. */
+.share { padding: 12px; border-radius: 14px; background: #fff; color: #0f172a; text-align: center; }
+#qr-code { width: min(100%, 46vh); margin: 0 auto; }
+#qr-code svg { display: block; width: 100%; height: auto; }
+#qr-url { font-size: 0.65rem; word-break: break-all; }
+
+#rotate { display: none; }
+
+@media (orientation: portrait) {
+  #rotate {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    padding: 32px;
+    text-align: center;
+    background: var(--bg);
+  }
+}
