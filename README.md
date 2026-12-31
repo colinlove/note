@@ -1,6 +1,6 @@
 # Note
 
-A minimalist piano that runs in the browser and installs to your home screen. Play it in landscape.
+A minimalist piano that runs in the browser and installs to your home screen. It plays in landscape, even when the device is upright.
 
 - Full 88-key range with a combined scroll and zoom bar
 - Multi-touch chords and slides

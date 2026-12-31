@@ -5,6 +5,8 @@ const FIRST = 21; // A0
 const LAST = 108; // C8
 const WHITES = 52;
 const MIN_VIEW = 7; // white keys visible at full zoom (one octave)
+const MAX_KEY_RATIO = 10; // a white key is never taller than this many times its width
+const portrait = window.matchMedia('(orientation: portrait)'); // the CSS rotates the app
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -57,6 +59,8 @@ function setView(start, count) {
   view.start = clamp(start, 0, WHITES - view.count);
   keyboard.style.width = `${(WHITES / view.count) * 100}%`;
   keyboard.style.left = `${(-view.start / view.count) * 100}%`;
+  // Zoomed out, the keyboard shrinks and centres between black bars.
+  keyboard.style.maxHeight = `${(stage.clientWidth / view.count) * MAX_KEY_RATIO}px`;
   $('window').style.left = pct(view.start);
   $('window').style.width = pct(view.count);
 }
@@ -75,7 +79,9 @@ let drag = null;
 
 const mapUnits = (event) => {
   const box = map.getBoundingClientRect();
-  return ((event.clientX - box.left) / box.width) * WHITES;
+  // When rotated, the bar runs down the screen.
+  const along = portrait.matches ? (event.clientY - box.top) / box.height : (event.clientX - box.left) / box.width;
+  return along * WHITES;
 };
 
 map.addEventListener('pointerdown', (event) => {
@@ -284,4 +290,8 @@ try {
   console.warn('Could not load settings', error);
 }
 setView(view.start, view.count);
+window.addEventListener('resize', () => {
+  liftAll();
+  setView(view.start, view.count);
+});
 showSound();

@@ -76,8 +76,8 @@ button {
 
 /* ---------- Keyboard. Positions and widths are set in app.js as percentages. ---------- */
 
-#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; }
-#keys { position: absolute; top: 0; bottom: 0; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; touch-action: none; }
+#keys { position: absolute; top: 0; bottom: 0; margin: auto 0; }
 
 .key { position: absolute; top: 0; border-radius: 0 0 8px 8px; }
 .white { height: 100%; background: #f3f4f6; border: 1px solid #0a0d14; }
@@ -124,17 +124,33 @@ dialog button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 
 #qr-code svg { display: block; width: 100%; height: auto; }
 #qr-url { font-size: 0.65rem; word-break: break-all; }
 
-#rotate { display: none; }
-
+/* Upright devices get the landscape layout, turned a quarter turn. */
 @media (orientation: portrait) {
-  #rotate {
-    display: grid;
-    place-items: center;
+  body {
     position: fixed;
-    inset: 0;
-    z-index: 10;
-    padding: 32px;
-    text-align: center;
-    background: var(--bg);
+    top: 0;
+    left: 100%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    height: 100dvw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top);
   }
+
+  /* A modal dialog sits outside the body's transform, so it is turned separately. */
+  dialog {
+    position: fixed;
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    width: min(520px, calc(100vh - 32px));
+    max-width: none;
+    max-height: calc(100vw - 16px);
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  #qr-code { width: min(100%, 46vw); }
 }
